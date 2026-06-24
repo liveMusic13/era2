@@ -1,0 +1,116 @@
+@import 'tailwindcss';
+
+/*
+  ERA2 — Design tokens (warm coal, dark theme · canon)
+  Mirrors the Figma `Foundations` page:
+  raw palette (era/*) -> semantic tokens -> status tokens.
+  Exposed through @theme so Tailwind generates utilities
+  (bg-*, text-*, border-*, ring-*, font-*, rounded-*).
+*/
+@theme {
+  /* ── Typography ───────────────────────────── */
+  --font-sans: 'Geist Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* ── ERA2 raw palette ─────────────────────── */
+  --color-era-bg: #0e0c0b;
+  --color-era-bg-1: #15110f;
+  --color-era-bg-2: #1b1714;
+  --color-era-bg-3: #221d19;
+  --color-era-line: #2c2622;
+  --color-era-fg: #f4eee8;
+  --color-era-fg-dim: #cfc7be;
+  --color-era-fg-mute: #9a9089;
+  --color-era-fg-low: #6e655d;
+  --color-era-accent: #e85420;
+  --color-era-accent-2: #f1824e;
+  --color-era-accent-soft: #3a2014;
+  --color-era-accent-hi: #f6b98e;
+
+  /* ── Semantic tokens ──────────────────────── */
+  --color-background: var(--color-era-bg);
+  --color-foreground: var(--color-era-fg);
+
+  --color-card: var(--color-era-bg-1);
+  --color-card-foreground: var(--color-era-fg);
+  --color-popover: var(--color-era-bg-2);
+  --color-popover-foreground: var(--color-era-fg);
+
+  --color-primary: var(--color-era-accent);
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: var(--color-era-bg-3);
+  --color-secondary-foreground: var(--color-era-fg-dim);
+
+  --color-muted: var(--color-era-bg-2);
+  --color-muted-foreground: var(--color-era-fg-mute);
+
+  --color-accent: var(--color-era-accent-soft);
+  --color-accent-foreground: var(--color-era-accent);
+
+  --color-destructive: #e5614e;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: var(--color-era-line);
+  --color-input: var(--color-era-bg-2);
+  --color-ring: var(--color-era-accent);
+
+  /* ── Status tokens (queue task states) ────── */
+  --color-status-queued: var(--color-era-fg-mute);
+  --color-status-running: var(--color-era-accent);
+  --color-status-done: #3fb97e;
+  --color-status-failed: #e5614e;
+  --color-status-canceled: var(--color-era-fg-low);
+
+  /* ── Radii ────────────────────────────────── */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @keyframes era-rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-rise {
+    animation: era-rise 0.22s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
